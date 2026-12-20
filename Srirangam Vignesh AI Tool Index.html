@@ -1,0 +1,566 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Srirangam Vignesh AI Tool Index</title>
+<meta name="claude:search" content="Srirangam Vignesh AI Tool Index, a searchable directory of over 240 AI tools with links to each official site. Filter by category such as chat assistants, image, video, voice, music, coding, research, agents and developer platforms, search by name, and save favourites with a star. Includes a Telugu tagline. Also known as an AI tools list or AI tools directory.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Telugu:wght@500&display=swap">
+<style>
+/* Layout: a tall masthead with a big live count, a sticky search + category bar, then a dense auto-fill grid of index cards. */
+:root {
+  --bg: #EDF0F6;
+  --surface: #FFFFFF;
+  --ink: #14213D;
+  --muted: #55627E;
+  --line: #D3D9E6;
+  --accent: #2B4BFF;
+  --accent-ink: #FFFFFF;
+  --chip: #E1E6F1;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-te: "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1322; --surface: #151D32; --ink: #E8EDF9; --muted: #98A4C0;
+    --line: #26304A; --accent: #8097FF; --accent-ink: #0D1322; --chip: #1C2640;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1322; --surface: #151D32; --ink: #E8EDF9; --muted: #98A4C0;
+  --line: #26304A; --accent: #8097FF; --accent-ink: #0D1322; --chip: #1C2640;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* Masthead */
+.top { padding-block: 40px 28px; }
+.kicker {
+  margin: 0 0 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.4rem, 9vw, 5.5rem); line-height: .95; letter-spacing: -.035em;
+  text-wrap: balance;
+}
+h1 .by { color: var(--accent); }
+.count { margin: 18px 0 0; font: 500 .95rem var(--font-mono); color: var(--muted); }
+.count .n { color: var(--ink); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.te { margin: 18px 0 0; font-family: var(--font-te); font-weight: 500; font-size: 1.25rem; color: var(--ink); }
+.lede { margin: 10px 0 0; max-width: 60ch; color: var(--muted); font-size: 1rem; }
+
+/* Controls */
+.controls {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); padding-block: 12px 10px; border-bottom: 1px solid var(--line);
+}
+.search { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.search svg { flex: none; color: var(--muted); }
+.search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink);
+  font: 500 1rem var(--font-body); padding: 14px 0;
+}
+.search input::placeholder { color: var(--muted); font-weight: 400; }
+.search kbd {
+  font: 500 12px var(--font-mono); color: var(--muted); border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 6px;
+}
+.chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  border: 1px solid transparent; background: var(--chip); color: var(--ink);
+  font: 500 13px var(--font-body); padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+}
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: hsl(var(--h, 225) 70% 52%); }
+.chip b { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--muted); }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chip[aria-pressed="true"] b { color: inherit; opacity: .7; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.status { margin: 18px 0 14px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+
+/* Grid */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr)); }
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 12px;
+}
+.card:hover { border-color: var(--accent); }
+.card .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cat {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+  font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+.cat i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: hsl(var(--h) 70% 52%); }
+.cat span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.save {
+  position: relative; z-index: 2; flex: none; width: 30px; height: 30px; margin: -6px -6px 0 0;
+  display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent;
+  color: var(--muted); cursor: pointer;
+}
+.save:hover { background: var(--chip); color: var(--ink); }
+.save[aria-pressed="true"] { color: var(--accent); }
+.save[aria-pressed="true"] svg { fill: currentColor; }
+h3 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -.01em; line-height: 1.2; overflow-wrap: anywhere; }
+h3 a { color: inherit; text-decoration: none; }
+h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.desc { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+.host { margin: 6px 0 0; font: 400 12px var(--font-mono); color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.empty { grid-column: 1 / -1; padding: 40px 0; color: var(--muted); max-width: 50ch; }
+.empty strong { display: block; color: var(--ink); font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 4px; }
+
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; max-width: 70ch; }
+footer p { margin: 0 0 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card, .chip, .save { transition: border-color .15s, background-color .15s, color .15s; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">Updated December 2026</p>
+    <h1><span class="by">Srirangam Vignesh</span><br>AI Tool Index</h1>
+    <p class="count"><span class="n" id="big">0</span> AI tool links, all in one place</p>
+    <p class="te" lang="te">ప్రపంచంలోని AI టూల్స్ అన్నీ ఒకే చోట</p>
+    <p class="lede">Links to the AI tools people use every day, grouped by what they do. Each card opens the tool's official site.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filter">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sr">Search tools</span>
+      <input id="q" type="search" placeholder="Search by name or task, for example video, voice, Telugu" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  </section>
+
+  <p class="status" id="status" aria-live="polite"></p>
+  <ul class="grid" id="grid"></ul>
+
+  <footer>
+    <p>This list is curated by hand. New AI tools launch every week, so no list can hold all of them.</p>
+    <p>Listing a tool is not an endorsement. Prices, limits and features change often, so check each site before you pay.</p>
+    <p>Missing a tool you use? Ask Claude to add it and it will appear in the next version of this page.</p>
+    <p>&copy; 2026 Srirangam Vignesh</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var C = [
+    ["chat", "Chat & assistants", 225],
+    ["write", "Writing", 28],
+    ["image", "Image", 330],
+    ["video", "Video", 0],
+    ["voice", "Voice & audio", 170],
+    ["music", "Music", 280],
+    ["code", "Coding", 140],
+    ["research", "Search & research", 200],
+    ["work", "Productivity", 45],
+    ["design", "Design & web", 305],
+    ["biz", "Business & data", 85],
+    ["agents", "Agents & automation", 255],
+    ["dev", "Models & dev platforms", 20],
+    ["learn", "Learning", 120],
+    ["threed", "3D & games", 60]
+  ];
+
+  var T = [
+    // Chat & assistants
+    ["ChatGPT", "https://chatgpt.com", "chat", "OpenAI's general assistant for chat, files, images and voice."],
+    ["Claude", "https://claude.ai", "chat", "Anthropic's assistant for writing, analysis and long documents."],
+    ["Gemini", "https://gemini.google.com", "chat", "Google's assistant, connected to Search, Gmail and Docs."],
+    ["Microsoft Copilot", "https://copilot.microsoft.com", "chat", "Microsoft's assistant, built into Windows and Office."],
+    ["Grok", "https://grok.com", "chat", "xAI's assistant with live access to posts on X."],
+    ["Meta AI", "https://www.meta.ai", "chat", "Meta's assistant, also inside WhatsApp and Instagram."],
+    ["DeepSeek", "https://chat.deepseek.com", "chat", "Chat with DeepSeek's open-weight reasoning models."],
+    ["Le Chat", "https://chat.mistral.ai", "chat", "Mistral's assistant from France."],
+    ["Qwen Chat", "https://chat.qwen.ai", "chat", "Alibaba's Qwen models in a chat interface."],
+    ["Kimi", "https://www.kimi.com", "chat", "Moonshot AI's assistant, known for long context."],
+    ["Z.ai", "https://chat.z.ai", "chat", "Chat with Zhipu's GLM models."],
+    ["Doubao", "https://www.doubao.com", "chat", "ByteDance's assistant for chat, search and creation."],
+    ["Pi", "https://pi.ai", "chat", "A calm, conversational personal assistant."],
+    ["Poe", "https://poe.com", "chat", "Talk to many models and community bots in one place."],
+    ["Character.AI", "https://character.ai", "chat", "Chat with custom characters, real or invented."],
+    ["HuggingChat", "https://huggingface.co/chat", "chat", "Open-source models in a simple chat window."],
+    ["You.com", "https://you.com", "chat", "Search-driven assistant that lets you pick the model."],
+    ["Replika", "https://replika.com", "chat", "A companion chatbot for everyday conversation."],
+
+    // Writing
+    ["Grammarly", "https://www.grammarly.com", "write", "Spelling, grammar and tone suggestions wherever you type."],
+    ["QuillBot", "https://quillbot.com", "write", "Paraphrasing, summarizing and grammar checks."],
+    ["Wordtune", "https://www.wordtune.com", "write", "Rewrite sentences to sound clearer or more formal."],
+    ["DeepL", "https://www.deepl.com", "write", "Accurate machine translation for text and documents."],
+    ["DeepL Write", "https://www.deepl.com/write", "write", "Improves the style and clarity of your writing."],
+    ["Jasper", "https://www.jasper.ai", "write", "Marketing copy that follows your brand voice."],
+    ["Copy.ai", "https://www.copy.ai", "write", "Sales and marketing writing workflows."],
+    ["Writesonic", "https://writesonic.com", "write", "Blog posts, ads and SEO content."],
+    ["Rytr", "https://rytr.me", "write", "Quick drafts for emails, posts and product text."],
+    ["Sudowrite", "https://www.sudowrite.com", "write", "Writing partner for fiction authors."],
+    ["NovelAI", "https://novelai.net", "write", "Story writing and image generation for creators."],
+    ["Lex", "https://lex.page", "write", "A minimal writing app with AI feedback built in."],
+    ["Notion AI", "https://www.notion.com/product/ai", "write", "Write, summarize and search inside your Notion pages."],
+    ["GPTZero", "https://gptzero.me", "write", "Checks whether text was likely written by AI."],
+    ["Originality.ai", "https://originality.ai", "write", "AI-content and plagiarism checker for publishers."],
+
+    // Image
+    ["Midjourney", "https://www.midjourney.com", "image", "High-quality artistic image generation."],
+    ["Adobe Firefly", "https://firefly.adobe.com", "image", "Image generation trained on licensed content."],
+    ["Leonardo.Ai", "https://leonardo.ai", "image", "Image generation with fine-tuned models and controls."],
+    ["Ideogram", "https://ideogram.ai", "image", "Strong at readable text inside images."],
+    ["Stability AI", "https://stability.ai", "image", "Makers of Stable Diffusion models."],
+    ["Black Forest Labs", "https://bfl.ai", "image", "The team behind the FLUX image models."],
+    ["Recraft", "https://www.recraft.ai", "image", "Images and vector graphics with consistent brand style."],
+    ["Krea", "https://www.krea.ai", "image", "Real-time image generation, enhancing and video."],
+    ["Playground", "https://playground.com", "image", "Create and edit images and graphic designs."],
+    ["Freepik AI", "https://www.freepik.com/ai", "image", "Image, video and design tools from the stock library."],
+    ["NightCafe", "https://creator.nightcafe.studio", "image", "Image generation with a community and challenges."],
+    ["Lexica", "https://lexica.art", "image", "Search prompts and generate images."],
+    ["Clipdrop", "https://clipdrop.co", "image", "Remove backgrounds, relight, upscale and clean up images."],
+    ["Magnific", "https://magnific.ai", "image", "Upscale images and add detail."],
+    ["Upscayl", "https://upscayl.org", "image", "Free open-source image upscaler for your computer."],
+    ["remove.bg", "https://www.remove.bg", "image", "Remove an image background in seconds."],
+    ["Photoroom", "https://www.photoroom.com", "image", "Product photos and background editing."],
+    ["Civitai", "https://civitai.com", "image", "Community hub for image models and generation."],
+    ["Tensor.Art", "https://tensor.art", "image", "Run and share image models online."],
+    ["Pixlr", "https://pixlr.com", "image", "Browser photo editor with AI tools."],
+    ["Fotor", "https://www.fotor.com", "image", "Photo editing and image generation online."],
+    ["ComfyUI", "https://www.comfy.org", "image", "Node-based workflows for image and video models."],
+    ["Bing Image Creator", "https://www.bing.com/images/create", "image", "Free image generation from Microsoft."],
+
+    // Video
+    ["Runway", "https://runwayml.com", "video", "Generate and edit video with AI."],
+    ["Sora", "https://sora.com", "video", "OpenAI's video generation app."],
+    ["Google Flow", "https://labs.google/flow", "video", "Google's film-making tool built on Veo."],
+    ["Pika", "https://pika.art", "video", "Turn text and images into short video clips."],
+    ["Luma Dream Machine", "https://lumalabs.ai/dream-machine", "video", "Text and image to video from Luma."],
+    ["Kling AI", "https://klingai.com", "video", "Kuaishou's video generation models."],
+    ["Hailuo AI", "https://hailuoai.video", "video", "MiniMax's video generator."],
+    ["Vidu", "https://www.vidu.com", "video", "Generate video from text or reference images."],
+    ["Wan", "https://wan.video", "video", "Alibaba's video generation models."],
+    ["Genmo", "https://www.genmo.ai", "video", "Creative video generation from the Mochi team."],
+    ["Higgsfield", "https://higgsfield.ai", "video", "Cinematic camera moves for generated video."],
+    ["Hedra", "https://www.hedra.com", "video", "Talking characters from an image and audio."],
+    ["Synthesia", "https://www.synthesia.io", "video", "Presenter videos with AI avatars."],
+    ["HeyGen", "https://www.heygen.com", "video", "AI avatars and video translation."],
+    ["Colossyan", "https://www.colossyan.com", "video", "Training videos with AI presenters."],
+    ["D-ID", "https://www.d-id.com", "video", "Talking-head videos from a photo."],
+    ["Invideo AI", "https://invideo.io", "video", "Make videos from a text prompt, then edit them."],
+    ["Descript", "https://www.descript.com", "video", "Edit video and podcasts by editing the transcript."],
+    ["Opus Clip", "https://www.opus.pro", "video", "Cuts long videos into short clips."],
+    ["CapCut", "https://www.capcut.com", "video", "Video editor with captions and effects."],
+    ["Pictory", "https://pictory.ai", "video", "Turn scripts and articles into videos."],
+    ["Fliki", "https://fliki.ai", "video", "Text to video with voiceovers in many languages."],
+    ["Lumen5", "https://lumen5.com", "video", "Turn blog posts into social video."],
+    ["Kapwing", "https://www.kapwing.com", "video", "Online editor with subtitles, resize and clips."],
+    ["VEED", "https://www.veed.io", "video", "Browser video editor with auto subtitles."],
+    ["Submagic", "https://www.submagic.co", "video", "Animated captions for short-form video."],
+    ["Vizard", "https://vizard.ai", "video", "Finds highlights in long videos and clips them."],
+
+    // Voice & audio
+    ["ElevenLabs", "https://elevenlabs.io", "voice", "Realistic text to speech, voice cloning and dubbing."],
+    ["Murf", "https://murf.ai", "voice", "Studio-quality AI voiceovers."],
+    ["PlayHT", "https://play.ht", "voice", "Text to speech and voice cloning."],
+    ["Speechify", "https://speechify.com", "voice", "Listen to documents and web pages."],
+    ["Resemble AI", "https://www.resemble.ai", "voice", "Custom voices and speech-to-speech."],
+    ["WellSaid Labs", "https://wellsaidlabs.com", "voice", "Natural voiceovers for business content."],
+    ["Deepgram", "https://deepgram.com", "voice", "Speech recognition and voice APIs for developers."],
+    ["AssemblyAI", "https://www.assemblyai.com", "voice", "Speech-to-text API with audio intelligence."],
+    ["Whisper", "https://github.com/openai/whisper", "voice", "OpenAI's open-source speech recognition model."],
+    ["Krisp", "https://krisp.ai", "voice", "Removes background noise from calls."],
+    ["Adobe Podcast", "https://podcast.adobe.com", "voice", "Clean up voice recordings with Enhance Speech."],
+    ["Cleanvoice", "https://cleanvoice.ai", "voice", "Removes filler words and mouth sounds from audio."],
+    ["Rev", "https://www.rev.com", "voice", "Transcripts and captions."],
+    ["Sarvam AI", "https://www.sarvam.ai", "voice", "Indian-language models for speech and text, including Telugu."],
+    ["Bhashini", "https://bhashini.gov.in", "voice", "India's government platform for translation and speech in Indian languages."],
+
+    // Music
+    ["Suno", "https://suno.com", "music", "Make full songs with vocals from a text prompt."],
+    ["Udio", "https://www.udio.com", "music", "Create and remix songs from prompts."],
+    ["AIVA", "https://www.aiva.ai", "music", "Composes soundtracks and instrumental music."],
+    ["Soundraw", "https://soundraw.io", "music", "Customizable royalty-free background music."],
+    ["Mubert", "https://mubert.com", "music", "Generative music streams and tracks."],
+    ["Beatoven.ai", "https://www.beatoven.ai", "music", "Background music that fits your video's mood."],
+    ["Stable Audio", "https://stableaudio.com", "music", "Music and sound generation from Stability AI."],
+    ["Boomy", "https://boomy.com", "music", "Create songs and release them to streaming."],
+    ["Loudly", "https://www.loudly.com", "music", "AI music generator with a licensed library."],
+    ["LANDR", "https://www.landr.com", "music", "Mastering and distribution for musicians."],
+    ["Moises", "https://moises.ai", "music", "Split songs into vocals and instruments."],
+    ["LALAL.AI", "https://www.lalal.ai", "music", "Separate stems and remove vocals."],
+
+    // Coding
+    ["GitHub Copilot", "https://github.com/features/copilot", "code", "Code suggestions and chat inside your editor."],
+    ["Cursor", "https://cursor.com", "code", "A code editor built around AI."],
+    ["Claude Code", "https://claude.com/product/claude-code", "code", "Anthropic's coding agent for the terminal and IDEs."],
+    ["Codex", "https://openai.com/codex", "code", "OpenAI's coding agent."],
+    ["Windsurf", "https://windsurf.com", "code", "An AI-first code editor with an agent called Cascade."],
+    ["Kiro", "https://kiro.dev", "code", "Spec-driven AI development environment from AWS."],
+    ["Replit", "https://replit.com", "code", "Build and host apps in the browser with an AI agent."],
+    ["Lovable", "https://lovable.dev", "code", "Describe an app and get a working web app."],
+    ["Bolt", "https://bolt.new", "code", "Prompt, edit and deploy full-stack apps in the browser."],
+    ["v0", "https://v0.dev", "code", "Vercel's tool for generating interfaces and apps."],
+    ["Base44", "https://base44.com", "code", "Build apps by chatting, with hosting included."],
+    ["Google AI Studio", "https://aistudio.google.com", "code", "Try Gemini models and build with the API."],
+    ["Tabnine", "https://www.tabnine.com", "code", "Code completion that can run in private environments."],
+    ["Amazon Q Developer", "https://aws.amazon.com/q/developer/", "code", "AWS's coding assistant."],
+    ["JetBrains AI", "https://www.jetbrains.com/ai/", "code", "AI features inside JetBrains IDEs."],
+    ["Cline", "https://cline.bot", "code", "Open-source coding agent for VS Code."],
+    ["Aider", "https://aider.chat", "code", "Pair-program with AI in your terminal."],
+    ["Continue", "https://www.continue.dev", "code", "Open-source assistant for your IDE."],
+    ["Devin", "https://devin.ai", "code", "An autonomous software engineering agent."],
+    ["Gemini CLI", "https://github.com/google-gemini/gemini-cli", "code", "Google's open-source command-line agent."],
+    ["Zed", "https://zed.dev", "code", "Fast code editor with built-in AI features."],
+    ["Warp", "https://www.warp.dev", "code", "A terminal with an AI agent."],
+    ["Phind", "https://www.phind.com", "code", "Search engine for developers."],
+
+    // Search & research
+    ["Perplexity", "https://www.perplexity.ai", "research", "Answer engine that cites its sources."],
+    ["NotebookLM", "https://notebooklm.google", "research", "Ask questions about your own documents, with audio summaries."],
+    ["Consensus", "https://consensus.app", "research", "Search scientific papers and see what they conclude."],
+    ["Elicit", "https://elicit.com", "research", "Find and summarize research papers."],
+    ["Scite", "https://scite.ai", "research", "See how papers cite one another."],
+    ["SciSpace", "https://scispace.com", "research", "Read and explain research papers."],
+    ["Semantic Scholar", "https://www.semanticscholar.org", "research", "Free AI-powered academic search."],
+    ["ResearchRabbit", "https://www.researchrabbit.ai", "research", "Map the literature around a paper."],
+    ["Undermind", "https://www.undermind.ai", "research", "Deep search for scientific literature."],
+    ["Scholarcy", "https://www.scholarcy.com", "research", "Turns papers into summary flashcards."],
+    ["ChatPDF", "https://www.chatpdf.com", "research", "Ask questions about a PDF."],
+    ["Genspark", "https://www.genspark.ai", "research", "AI search that builds pages and runs tasks."],
+    ["Kagi", "https://kagi.com", "research", "Paid, ad-free search with AI features."],
+    ["Glean", "https://www.glean.com", "research", "Search across a company's work apps."],
+
+    // Productivity
+    ["Otter.ai", "https://otter.ai", "work", "Meeting transcripts and summaries."],
+    ["Fireflies.ai", "https://fireflies.ai", "work", "Record, transcribe and search meetings."],
+    ["Fathom", "https://fathom.video", "work", "Free meeting recorder with summaries."],
+    ["tl;dv", "https://tldv.io", "work", "Meeting recordings with highlights and notes."],
+    ["Granola", "https://www.granola.ai", "work", "Notes that combine your typing with the transcript."],
+    ["Mem", "https://mem.ai", "work", "A notes app that organizes itself."],
+    ["Reclaim", "https://reclaim.ai", "work", "Plans your calendar around tasks and habits."],
+    ["Motion", "https://www.usemotion.com", "work", "Schedules your tasks and projects automatically."],
+    ["Taskade", "https://www.taskade.com", "work", "Tasks, notes and AI agents for teams."],
+    ["Superhuman", "https://superhuman.com", "work", "A fast email client with AI drafts."],
+    ["Zapier", "https://zapier.com", "work", "Connect apps and automate work with AI steps."],
+    ["Make", "https://www.make.com", "work", "Visual automation across thousands of apps."],
+    ["n8n", "https://n8n.io", "work", "Open-source workflow automation."],
+
+    // Design & web
+    ["Canva", "https://www.canva.com", "design", "Design anything, with AI image and writing tools."],
+    ["Figma", "https://www.figma.com", "design", "Interface design with AI features."],
+    ["Google Stitch", "https://stitch.withgoogle.com", "design", "Turn prompts and sketches into app designs."],
+    ["Uizard", "https://uizard.io", "design", "Make app screens from text or a screenshot."],
+    ["Gamma", "https://gamma.app", "design", "Make presentations, documents and sites from a prompt."],
+    ["Beautiful.ai", "https://www.beautiful.ai", "design", "Presentation software that lays slides out for you."],
+    ["Pitch", "https://pitch.com", "design", "Collaborative presentations."],
+    ["Napkin", "https://www.napkin.ai", "design", "Turn text into diagrams and visuals."],
+    ["Visme", "https://www.visme.co", "design", "Presentations, infographics and reports."],
+    ["Looka", "https://looka.com", "design", "Logo and brand kit generator."],
+    ["Miro", "https://miro.com", "design", "Online whiteboard with AI summaries and diagrams."],
+    ["Whimsical", "https://whimsical.com", "design", "Flowcharts, wireframes and mind maps."],
+    ["Framer", "https://www.framer.com", "design", "Design and publish websites."],
+    ["Webflow", "https://webflow.com", "design", "Build websites visually."],
+    ["Wix", "https://www.wix.com", "design", "Website builder with an AI site generator."],
+    ["Durable", "https://durable.co", "design", "Generates a small-business website in minutes."],
+
+    // Business & data
+    ["HubSpot AI", "https://www.hubspot.com/products/artificial-intelligence", "biz", "AI features across HubSpot's CRM and marketing tools."],
+    ["Agentforce", "https://www.salesforce.com/agentforce/", "biz", "Salesforce's AI agents for sales and service."],
+    ["Fin", "https://fin.ai", "biz", "Intercom's AI agent for customer support."],
+    ["Tidio", "https://www.tidio.com", "biz", "Live chat and AI support for small shops."],
+    ["Clay", "https://www.clay.com", "biz", "Enrich lead data and automate outreach."],
+    ["Apollo", "https://www.apollo.io", "biz", "Sales leads and outreach."],
+    ["Lavender", "https://www.lavender.ai", "biz", "Coaching for sales emails."],
+    ["AdCreative.ai", "https://www.adcreative.ai", "biz", "Generate ad images and copy."],
+    ["Predis.ai", "https://predis.ai", "biz", "Social media posts and videos from a short brief."],
+    ["Surfer", "https://surferseo.com", "biz", "SEO content optimization."],
+    ["Frase", "https://www.frase.io", "biz", "Research and write SEO content."],
+    ["MarketMuse", "https://www.marketmuse.com", "biz", "Content planning for search."],
+    ["Julius AI", "https://julius.ai", "biz", "Analyze data and make charts by asking questions."],
+    ["Hex", "https://hex.tech", "biz", "Data notebooks with AI help."],
+    ["DataRobot", "https://www.datarobot.com", "biz", "Build and manage machine learning models."],
+    ["Harvey", "https://www.harvey.ai", "biz", "AI for legal and professional services."],
+
+    // Agents & automation
+    ["Manus", "https://manus.im", "agents", "A general agent that carries out multi-step tasks."],
+    ["Lindy", "https://www.lindy.ai", "agents", "Build AI assistants for email, meetings and sales."],
+    ["Gumloop", "https://www.gumloop.com", "agents", "Build AI automations without code."],
+    ["Relevance AI", "https://relevanceai.com", "agents", "Teams of AI agents for business work."],
+    ["Dify", "https://dify.ai", "agents", "Open-source platform for building LLM apps."],
+    ["Flowise", "https://flowiseai.com", "agents", "Drag-and-drop builder for LLM flows."],
+    ["CrewAI", "https://www.crewai.com", "agents", "Framework for teams of cooperating agents."],
+    ["LangChain", "https://www.langchain.com", "agents", "Libraries and tools for building agents."],
+    ["LlamaIndex", "https://www.llamaindex.ai", "agents", "Connect LLMs to your own data."],
+    ["AutoGPT", "https://agpt.co", "agents", "Open-source project for autonomous agents."],
+    ["Vapi", "https://vapi.ai", "agents", "Build voice agents that talk on the phone."],
+    ["Retell AI", "https://www.retellai.com", "agents", "Voice agents for call centers."],
+    ["Bland AI", "https://www.bland.ai", "agents", "Phone-calling AI agents."],
+
+    // Models & dev platforms
+    ["OpenAI Platform", "https://platform.openai.com", "dev", "API and tools for building with OpenAI models."],
+    ["Claude Developer Docs", "https://docs.claude.com", "dev", "Documentation for the Claude API."],
+    ["Gemini API", "https://ai.google.dev", "dev", "Build with Google's Gemini models."],
+    ["Hugging Face", "https://huggingface.co", "dev", "The hub for open models, datasets and demos."],
+    ["Replicate", "https://replicate.com", "dev", "Run open models through an API."],
+    ["Together AI", "https://www.together.ai", "dev", "Run and fine-tune open models."],
+    ["Groq", "https://groq.com", "dev", "Very fast inference for open models."],
+    ["Fireworks AI", "https://fireworks.ai", "dev", "Fast hosting for open and custom models."],
+    ["OpenRouter", "https://openrouter.ai", "dev", "One API for hundreds of models."],
+    ["Mistral AI", "https://mistral.ai", "dev", "Open and commercial models from Mistral."],
+    ["Cohere", "https://cohere.com", "dev", "Language models for enterprise search and agents."],
+    ["Llama", "https://www.llama.com", "dev", "Meta's open-weight model family."],
+    ["Ollama", "https://ollama.com", "dev", "Run open models on your own computer."],
+    ["LM Studio", "https://lmstudio.ai", "dev", "Download and chat with local models."],
+    ["Amazon Bedrock", "https://aws.amazon.com/bedrock/", "dev", "Access many models through AWS."],
+    ["Azure AI Foundry", "https://ai.azure.com", "dev", "Microsoft's platform for building AI apps."],
+    ["Vertex AI", "https://cloud.google.com/vertex-ai", "dev", "Google Cloud's platform for models and agents."],
+    ["NVIDIA Build", "https://build.nvidia.com", "dev", "Try and deploy models from NVIDIA's catalog."],
+    ["Weights & Biases", "https://wandb.ai", "dev", "Track and compare machine learning experiments."],
+    ["Google Colab", "https://colab.research.google.com", "dev", "Free notebooks with GPUs in the browser."],
+    ["Kaggle", "https://www.kaggle.com", "dev", "Datasets, notebooks and competitions."],
+    ["Krutrim", "https://www.olakrutrim.com", "dev", "Indian AI company building models for Indian languages."],
+
+    // Learning
+    ["Khanmigo", "https://www.khanacademy.org/khan-labs", "learn", "Khan Academy's AI tutor."],
+    ["Duolingo", "https://www.duolingo.com", "learn", "Language learning with AI practice features."],
+    ["Speak", "https://www.speak.com", "learn", "Practice speaking a new language with an AI tutor."],
+    ["Photomath", "https://photomath.com", "learn", "Scan a maths problem and see the steps."],
+    ["Socratic", "https://socratic.org", "learn", "Homework help from Google."],
+    ["Quizlet", "https://quizlet.com", "learn", "Flashcards and study tools."],
+    ["Wolfram Alpha", "https://www.wolframalpha.com", "learn", "Computes answers in maths, science and data."],
+    ["Brainly", "https://brainly.com", "learn", "Homework help with answers from students and AI."],
+
+    // 3D & games
+    ["Meshy", "https://www.meshy.ai", "threed", "Generate 3D models from text or images."],
+    ["Tripo", "https://www.tripo3d.ai", "threed", "Image to 3D model generation."],
+    ["Hyper3D Rodin", "https://hyper3d.ai", "threed", "High-detail 3D asset generation."],
+    ["Luma AI", "https://lumalabs.ai", "threed", "3D capture and generation."],
+    ["Spline", "https://spline.design", "threed", "Design 3D scenes for the web."],
+    ["Blockade Labs", "https://www.blockadelabs.com", "threed", "Create 360-degree skyboxes and environments."],
+    ["Scenario", "https://www.scenario.com", "threed", "Game art generation trained on your style."],
+    ["Inworld", "https://inworld.ai", "threed", "AI characters for games and apps."]
+  ];
+
+  var catById = {};
+  C.forEach(function (c) { catById[c[0]] = c; });
+
+  var state = { cat: "all", q: "" };
+  var KEY = "ai-tool-index-saved";
+  var saved = new Set();
+  try { var raw = localStorage.getItem(KEY); if (raw) JSON.parse(raw).forEach(function (u) { saved.add(u); }); } catch (e) {}
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(Array.from(saved))); } catch (e) {} }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]; }); }
+  function host(u) { try { var p = new URL(u); return p.host.replace(/^www\./, "") + (p.pathname.length > 1 ? p.pathname.replace(/\/$/, "") : ""); } catch (e) { return u; } }
+
+  T.sort(function (a, b) { return a[0].localeCompare(b[0], "en", { sensitivity: "base" }); });
+  T.forEach(function (t) {
+    var c = catById[t[2]];
+    t.hay = (t[0] + " " + t[3] + " " + c[1] + " " + host(t[1])).toLowerCase();
+  });
+
+  var grid = document.getElementById("grid");
+  var chipsEl = document.getElementById("chips");
+  var statusEl = document.getElementById("status");
+  var q = document.getElementById("q");
+  document.getElementById("big").textContent = T.length;
+
+  var STAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+
+  function counts() {
+    var n = {};
+    T.forEach(function (t) { n[t[2]] = (n[t[2]] || 0) + 1; });
+    return n;
+  }
+  var perCat = counts();
+
+  function drawChips() {
+    var h = '<button class="chip" type="button" data-cat="all" aria-pressed="' + (state.cat === "all") + '">All <b>' + T.length + '</b></button>';
+    h += '<button class="chip" type="button" data-cat="saved" aria-pressed="' + (state.cat === "saved") + '">Saved <b id="savedN">' + saved.size + '</b></button>';
+    C.forEach(function (c) {
+      h += '<button class="chip" type="button" style="--h:' + c[2] + '" data-cat="' + c[0] + '" aria-pressed="' + (state.cat === c[0]) + '"><i></i>' + esc(c[1]) + ' <b>' + (perCat[c[0]] || 0) + '</b></button>';
+    });
+    chipsEl.innerHTML = h;
+  }
+
+  function matches(t) {
+    if (state.cat === "saved") { if (!saved.has(t[1])) return false; }
+    else if (state.cat !== "all" && t[2] !== state.cat) return false;
+    if (!state.q) return true;
+    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return words.every(function (w) { return t.hay.indexOf(w) !== -1; });
+  }
+
+  function drawGrid() {
+    var list = T.filter(matches);
+    var h = "";
+    list.forEach(function (t) {
+      var c = catById[t[2]];
+      var on = saved.has(t[1]);
+      h += '<li class="card" style="--h:' + c[2] + '">' +
+        '<div class="row"><span class="cat"><i></i><span>' + esc(c[1]) + '</span></span>' +
+        '<button class="save" type="button" data-url="' + esc(t[1]) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove " : "Save ") + esc(t[0]) + (on ? " from saved" : "") + '">' + STAR + '</button></div>' +
+        '<h3><a href="' + esc(t[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(t[0]) + '</a></h3>' +
+        '<p class="desc">' + esc(t[3]) + '</p>' +
+        '<p class="host">' + esc(host(t[1])) + ' &#8599;</p></li>';
+    });
+    if (!list.length) {
+      if (state.cat === "saved" && !state.q) {
+        h = '<li class="empty"><strong>Nothing saved yet</strong>Tap the star on any tool to keep it here. Saved tools stay in this browser.</li>';
+      } else {
+        h = '<li class="empty"><strong>No tool matches that</strong>Try a shorter word, or choose All to search every category.</li>';
+      }
+    }
+    grid.innerHTML = h;
+    statusEl.textContent = list.length + (list.length === 1 ? " tool" : " tools") + (state.cat !== "all" && state.cat !== "saved" ? " in " + catById[state.cat][1] : "") + (state.q ? " for \u201C" + state.q + "\u201D" : "");
+  }
+
+  chipsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.cat = b.getAttribute("data-cat");
+    drawChips(); drawGrid();
+  });
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest(".save");
+    if (!b) return;
+    var u = b.getAttribute("data-url");
+    if (saved.has(u)) saved.delete(u); else saved.add(u);
+    persist();
+    var n = document.getElementById("savedN"); if (n) n.textContent = saved.size;
+    drawGrid();
+  });
+  q.addEventListener("input", function () { state.q = q.value.trim(); drawGrid(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus(); }
+  });
+
+  drawChips(); drawGrid();
+})();
+</script>
+
+</body></html>
